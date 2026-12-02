@@ -1,23 +1,33 @@
-name: 第一条CI流水线
+name: iOS-XCUITest自动化测试
 
-# 触发条件：向main分支推送代码时自动运行
 on:
   push:
     branches: [ main ]
 
 jobs:
-  build:
-    # 运行环境：云端macOS机器，自带Xcode
+  test:
     runs-on: macos-latest
-    
     steps:
     - name: 拉取仓库代码
       uses: actions/checkout@v4
-    
-    - name: 查看系统与Xcode版本
+
+    - name: 安装XcodeGen（生成Xcode项目）
+      run: brew install xcodegen
+
+    - name: 生成Xcode工程文件
+      run: xcodegen generate
+
+    - name: 编译并运行XCUITest
       run: |
-        echo "当前macOS版本："
-        sw_vers
-        echo "当前默认Xcode版本："
-        xcodebuild -version
-        echo "✅ CI流水线运行成功！"
+        xcodebuild test \
+        -project DemoApp.xcodeproj \
+        -scheme DemoApp \
+        -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+        -quiet
+
+    - name: 归档测试报告
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: 测试结果报告
+        path: ~/Library/Developer/Xcode/DerivedData/**/Logs/Test/*.xcresult

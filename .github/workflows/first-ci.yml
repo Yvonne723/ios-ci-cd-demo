@@ -11,10 +11,10 @@ jobs:
     - name: 拉取仓库代码
       uses: actions/checkout@v4
 
-    - name: 安装XcodeGen（生成Xcode项目）
+    - name: 安装XcodeGen
       run: brew install xcodegen
 
-    - name: 生成Xcode工程文件
+    - name: 生成Xcode工程
       run: xcodegen generate
 
     - name: 编译并运行XCUITest
@@ -22,8 +22,7 @@ jobs:
         xcodebuild test \
         -project DemoApp.xcodeproj \
         -scheme DemoApp \
-        -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
-        -quiet
+        -destination 'platform=iOS Simulator,name=iPhone 14,OS=latest'
 
     - name: 归档测试报告
       if: always()

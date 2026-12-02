@@ -12,7 +12,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.DemoApp
   DemoAppUITests:
-    type: ui-test
+    type: ui-tests
     platform: iOS
     sources: DemoAppUITests
     dependencies:

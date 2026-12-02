@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "DemoCI",
     targets: [
-        .target(name: "DemoCI", path: "Sources/DemoCI"),
-        .testTarget(name: "DemoCITests", dependencies: ["DemoCI"], path: "Tests/DemoCITests")
+        .target(name: "DemoCI"),
+        .testTarget(name: "DemoCITests", dependencies: ["DemoCI"])
     ]
 )

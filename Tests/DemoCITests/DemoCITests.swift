@@ -3,6 +3,6 @@ import XCTest
 
 final class DemoCITests: XCTestCase {
     func testAdd() throws {
-        XCTAssertEqual(DemoCI.add(2, 3), 5)
+        XCTAssertEqual(DemoCI.add(2, 3), 6)
     }
 }
